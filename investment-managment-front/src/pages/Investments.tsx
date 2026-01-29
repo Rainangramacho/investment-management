@@ -14,6 +14,7 @@ interface Investment {
   status: string
   investment_date: string
   notes: string | null
+  total_debits?: number
   project: {
     id: number
     name: string
@@ -39,32 +40,33 @@ const Investments = () => {
     notes: '',
   })
   const [error, setError] = useState('')
+  const INVESTMENTS_PER_PAGE = 6
+  const [page, setPage] = useState(0)
 
-  const { data: investments, isLoading, error: investmentsError } = useQuery<Investment[]>(
-    'investments',
+  interface InvestmentsListResponse {
+    investments: Investment[]
+    total: number
+    total_invested: number
+  }
+
+  const { data: investmentsData, isLoading, error: investmentsError } = useQuery<InvestmentsListResponse>(
+    ['investments', page],
     async () => {
-      try {
-        const response = await api.get('/api/investments/')
-        console.log('Investments response:', response.data)
-        // Verificar se a resposta é um array
-        if (!Array.isArray(response.data)) {
-          console.error('Resposta não é um array:', response.data)
-          return []
-        }
-        return response.data
-      } catch (err: any) {
-        console.error('Erro ao buscar investimentos:', err)
-        console.error('Erro completo:', err.response?.data || err.message)
-        throw err
+      const params = new URLSearchParams()
+      params.append('skip', (page * INVESTMENTS_PER_PAGE).toString())
+      params.append('limit', INVESTMENTS_PER_PAGE.toString())
+      const response = await api.get(`/api/investments/?${params.toString()}`)
+      const data = response.data
+      if (!data || typeof data !== 'object' || !Array.isArray(data.investments)) {
+        return { investments: [], total: 0, total_invested: 0 }
+      }
+      return {
+        investments: data.investments,
+        total: data.total ?? data.investments.length,
+        total_invested: data.total_invested ?? data.investments.reduce((s: number, i: Investment) => s + (i?.amount || 0), 0)
       }
     },
-    {
-      retry: 1,
-      onError: (err: any) => {
-        console.error('Erro na query de investimentos:', err)
-        console.error('Detalhes do erro:', err.response?.data || err.message)
-      }
-    }
+    { retry: 1 }
   )
 
   const { data: projects } = useQuery<Project[]>(
@@ -155,10 +157,10 @@ const Investments = () => {
     })
   }
 
-  // Calcular total investido de forma segura
-  const totalInvested = Array.isArray(investments) 
-    ? investments.reduce((sum, inv) => sum + (inv?.amount || 0), 0) 
-    : 0
+  const investmentsList = investmentsData?.investments ?? []
+  const totalInvested = investmentsData?.total_invested ?? 0
+  const totalCount = investmentsData?.total ?? 0
+  const totalPages = Math.ceil(totalCount / INVESTMENTS_PER_PAGE)
 
   if (authLoading) {
     return (
@@ -196,7 +198,6 @@ const Investments = () => {
   }
 
   const isInvestor = user?.role === 'investor'
-  const investmentsList = Array.isArray(investments) ? investments : []
 
   return (
     <div className="investments">
@@ -299,46 +300,51 @@ const Investments = () => {
         </div>
         <div className="summary-card">
           <h2>Total de Investimentos</h2>
-          <p className="summary-value">{investmentsList.length}</p>
+          <p className="summary-value">{totalCount}</p>
         </div>
       </div>
 
-      <div className="investments-list">
-        {investmentsList.map((investment) => (
-          <Link 
-            key={investment.id} 
-            to={`/investments/${investment.id}`}
-            className="investment-card"
-            style={{ textDecoration: 'none', display: 'block' }}
-          >
-            <div className="investment-header">
-              <h2>{investment.project?.name || `Projeto #${investment.project_id}`}</h2>
-              <span className={`status-badge ${getStatusClass(investment.status)}`}>
-                {getStatusLabel(investment.status)}
-              </span>
-            </div>
-            <div className="investment-details">
-              <div>
-                <label>Valor</label>
-                <p className="investment-amount">
+      <div className="investments-grid">
+        {investmentsList.map((investment) => {
+          const totalDebits = investment.total_debits ?? 0
+          return (
+            <div key={investment.id} className="investment-card-compact">
+              <div className="investment-card-top">
+                <h3 className="investment-card-title">
+                  {investment.project?.name || `Projeto #${investment.project?.id ?? investment.id}`}
+                </h3>
+                <span className={`status-badge status-badge-sm ${getStatusClass(investment.status)}`}>
+                  {getStatusLabel(investment.status)}
+                </span>
+              </div>
+              <div className="investment-card-meta">
+                <span className="investment-card-value">
                   R$ {investment.amount.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
-                </p>
-              </div>
-              <div>
-                <label>Data</label>
-                <p>
+                </span>
+                <span className="investment-card-date">
                   {format(new Date(investment.investment_date), "dd/MM/yyyy", { locale: ptBR })}
-                </p>
+                </span>
               </div>
+              <div className="investment-card-debits">
+                <span className="debits-label">Já gasto (débitos):</span>
+                <span className="debits-value">
+                  R$ {totalDebits.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
+                </span>
+              </div>
+              <Link
+                to={`/investments/${investment.id}`}
+                className="btn-ver"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <svg className="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                Ver
+              </Link>
             </div>
-            {investment.notes && (
-              <div className="investment-notes">
-                <label>Observações</label>
-                <p>{investment.notes}</p>
-              </div>
-            )}
-          </Link>
-        ))}
+          )
+        })}
       </div>
 
       {investmentsList.length === 0 && !isLoading && (
@@ -353,6 +359,30 @@ const Investments = () => {
               Criar Primeiro Investimento
             </button>
           )}
+        </div>
+      )}
+
+      {totalPages > 1 && (
+        <div className="investments-pagination">
+          <button
+            type="button"
+            onClick={() => setPage((p) => Math.max(0, p - 1))}
+            disabled={page === 0}
+            className="pagination-btn"
+          >
+            ← Anterior
+          </button>
+          <span className="pagination-info">
+            Página {page + 1} de {totalPages} ({totalCount} investimentos)
+          </span>
+          <button
+            type="button"
+            onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}
+            disabled={page >= totalPages - 1}
+            className="pagination-btn"
+          >
+            Próxima →
+          </button>
         </div>
       )}
     </div>

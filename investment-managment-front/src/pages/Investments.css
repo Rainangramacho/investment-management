@@ -132,72 +132,113 @@
   font-weight: bold;
 }
 
-.investments-list {
+/* Grid de cards compactos */
+.investments-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+.investment-card-compact {
+  background: white;
+  padding: 1.25rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  border: 1px solid #eee;
+  transition: box-shadow 0.2s, border-color 0.2s;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 0.75rem;
 }
 
-.investment-card {
-  background: white;
-  padding: 2rem;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+.investment-card-compact:hover {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+  border-color: #e0e0e0;
 }
 
-.investment-header {
+.investment-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.investment-card-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #2c3e50;
+  line-height: 1.3;
+  flex: 1;
+  min-width: 0;
+}
+
+.investment-card-meta {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 1.5rem;
-}
-
-.investment-header h2 {
-  color: #2c3e50;
-  margin: 0;
-}
-
-.investment-details {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 1.5rem;
-  margin-bottom: 1rem;
-}
-
-.investment-details label {
-  display: block;
-  color: #7f8c8d;
   font-size: 0.875rem;
-  margin-bottom: 0.5rem;
+  color: #555;
 }
 
-.investment-details p {
-  color: #2c3e50;
-  font-size: 1.125rem;
-}
-
-.investment-amount {
+.investment-card-value {
+  font-weight: 600;
   color: #27ae60;
-  font-weight: bold;
-  font-size: 1.5rem !important;
+  font-size: 1rem;
 }
 
-.investment-notes {
-  margin-top: 1rem;
-  padding-top: 1rem;
-  border-top: 1px solid #ecf0f1;
-}
-
-.investment-notes label {
-  display: block;
+.investment-card-date {
   color: #7f8c8d;
-  font-size: 0.875rem;
-  margin-bottom: 0.5rem;
 }
 
-.investment-notes p {
-  color: #2c3e50;
-  line-height: 1.6;
+.investment-card-debits {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-top: 1px solid #f0f0f0;
+  font-size: 0.8125rem;
+}
+
+.debits-label {
+  color: #7f8c8d;
+}
+
+.debits-value {
+  font-weight: 600;
+  color: #e74c3c;
+}
+
+/* Botão Ver com ícone de olho (fundo azul) */
+.btn-ver {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: #3498db;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.btn-ver:hover {
+  background: #2980b9;
+  color: white;
+}
+
+.icon-eye {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex-shrink: 0;
 }
 
 .status-badge {
@@ -205,6 +246,12 @@
   border-radius: 12px;
   font-size: 0.875rem;
   font-weight: 500;
+}
+
+.status-badge-sm {
+  padding: 0.2rem 0.5rem;
+  font-size: 0.75rem;
+  border-radius: 10px;
 }
 
 .status-pending {
@@ -225,6 +272,44 @@
 .status-completed {
   background-color: #3498db;
   color: white;
+}
+
+/* Paginação */
+.investments-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #eee;
+}
+
+.investments-pagination .pagination-btn {
+  padding: 0.5rem 1rem;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: #fff;
+  color: #2c3e50;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.investments-pagination .pagination-btn:hover:not(:disabled) {
+  background: #f5f5f5;
+  border-color: #bbb;
+}
+
+.investments-pagination .pagination-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.investments-pagination .pagination-info {
+  font-size: 0.9rem;
+  color: #7f8c8d;
 }
 
 .empty-state,

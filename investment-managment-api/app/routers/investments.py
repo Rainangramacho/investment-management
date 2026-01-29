@@ -1,10 +1,10 @@
-from typing import List, Optional
+from typing import Optional
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 from app.database import get_db
 from app.models import User
 from app.auth import get_current_user
-from app.schemas import InvestmentCreate, InvestmentResponse, InvestmentUpdate
+from app.schemas import InvestmentCreate, InvestmentResponse, InvestmentUpdate, InvestmentListResponse
 from app.controllers.investment_controller import InvestmentController
 
 router = APIRouter()
@@ -20,7 +20,7 @@ async def create_investment(
     return await InvestmentController.create_investment(investment, db, current_user)
 
 
-@router.get("/", response_model=List[InvestmentResponse])
+@router.get("/", response_model=InvestmentListResponse)
 async def list_investments(
     skip: int = 0,
     limit: int = 100,
@@ -29,7 +29,7 @@ async def list_investments(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user)
 ):
-    """Lista investimentos"""
+    """Lista investimentos (paginado)"""
     return await InvestmentController.list_investments(skip, limit, project_id, investor_id, db, current_user)
 
 

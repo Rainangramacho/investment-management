@@ -2,9 +2,9 @@ from typing import List, Optional
 from fastapi import Depends
 from sqlalchemy.orm import Session
 from app.database import get_db
-from app.models import User
+from app.models import User, Debit, Investment
 from app.auth import get_current_user
-from app.schemas import InvestmentCreate, InvestmentResponse, InvestmentUpdate
+from app.schemas import InvestmentCreate, InvestmentResponse, InvestmentUpdate, InvestmentListResponse
 from app.services.investment_service import InvestmentService
 
 
@@ -28,14 +28,27 @@ class InvestmentController:
         investor_id: Optional[int] = None,
         db: Session = Depends(get_db),
         current_user: User = Depends(get_current_user)
-    ) -> List[InvestmentResponse]:
-        """Lista investimentos"""
-        return InvestmentService.list_investments(
+    ) -> InvestmentListResponse:
+        """Lista investimentos paginados com total de débitos por investimento"""
+        investments = InvestmentService.list_investments(
             db,
             skip=skip,
             limit=limit,
             project_id=project_id,
             investor_id=investor_id
+        )
+        total = Investment.count_all(db, project_id=project_id, investor_id=investor_id)
+        total_invested = float(Investment.get_total_invested_sum(db, project_id=project_id, investor_id=investor_id))
+        result = []
+        for inv in investments:
+            total_debits = Debit.get_total_by_investment_id(db, inv.id)
+            resp = InvestmentResponse.model_validate(inv)
+            resp = resp.model_copy(update={"total_debits": total_debits})
+            result.append(resp)
+        return InvestmentListResponse(
+            investments=result,
+            total=total,
+            total_invested=total_invested
         )
 
     @staticmethod

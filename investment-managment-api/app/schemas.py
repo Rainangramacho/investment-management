@@ -153,9 +153,17 @@ class InvestmentResponse(InvestmentBase):
     investment_date: datetime
     created_at: datetime
     updated_at: Optional[datetime] = None
+    total_debits: Optional[float] = None  # Total de débitos (gasto) do investimento
 
     class Config:
         from_attributes = True
+
+
+class InvestmentListResponse(BaseModel):
+    """Resposta paginada da listagem de investimentos"""
+    investments: List[InvestmentResponse]
+    total: int  # Total de registros (para paginação)
+    total_invested: float  # Soma total investido (todos os investimentos)
 
 
 # Schemas de Débito

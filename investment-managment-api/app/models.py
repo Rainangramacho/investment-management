@@ -275,6 +275,26 @@ class Investment(Base):
         return query.offset(skip).limit(limit).all()
 
     @classmethod
+    def count_all(cls, db, project_id: int = None, investor_id: int = None):
+        """Conta total de investimentos com os mesmos filtros de get_all"""
+        query = db.query(func.count(cls.id))
+        if project_id:
+            query = query.filter(cls.project_id == project_id)
+        if investor_id:
+            query = query.filter(cls.investor_id == investor_id)
+        return query.scalar() or 0
+
+    @classmethod
+    def get_total_invested_sum(cls, db, project_id: int = None, investor_id: int = None):
+        """Soma total investido (amount) com os mesmos filtros de get_all"""
+        query = db.query(func.sum(cls.amount))
+        if project_id:
+            query = query.filter(cls.project_id == project_id)
+        if investor_id:
+            query = query.filter(cls.investor_id == investor_id)
+        return query.scalar() or 0.0
+
+    @classmethod
     def get_by_project(cls, db, project_id: int):
         """Busca todos os investimentos de um projeto"""
         return db.query(cls).filter(cls.project_id == project_id).all()
