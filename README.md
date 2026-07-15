@@ -1,67 +1,67 @@
-# Sistema de Gerenciamento de Investimentos
+# Investment Management System
 
-Sistema completo para gerenciamento de investimentos onde organizações recebem investimentos de investidores, e os investidores podem acompanhar o andamento dos investimentos, saber como o dinheiro está sendo aplicado nos projetos e muito mais.
+Complete system for managing investments where organizations receive investments from investors, and investors can track investment progress, see how money is being applied to projects, and more.
 
-## Estrutura do Projeto
+## Project Structure
 
-O projeto é dividido em duas partes principais:
+The project is divided into two main parts:
 
 1. **Backend (API)** - `investment-managment-api/`
-   - Desenvolvido com Python e FastAPI
-   - Responsável por toda a lógica de negócio e banco de dados
+   - Built with Python and FastAPI
+   - Responsible for all business logic and the database
 
 2. **Frontend** - `investment-managment-front/`
-   - Desenvolvido com React + TypeScript + Vite
-   - Interface web para interação com o sistema
+   - Built with React + TypeScript + Vite
+   - Web interface for interacting with the system
 
-## Funcionalidades
+## Features
 
-### 1. Site
-- Página inicial com visão geral do sistema
-- Navegação intuitiva entre as seções
+### 1. Website
+- Home page with a system overview
+- Intuitive navigation between sections
 
-### 2. Cadastro de Investidor
-- Registro de investidores com dados pessoais
-- Autenticação e controle de acesso
+### 2. Investor Registration
+- Investor registration with personal data
+- Authentication and access control
 
-### 3. Cadastro de Instituição
-- Registro de instituições que recebem investimentos
-- Gestão de projetos e investimentos recebidos
+### 3. Institution Registration
+- Registration of institutions that receive investments
+- Management of projects and received investments
 
-### 4. Cadastro de Projetos
-- Criação e gerenciamento de projetos
-- Definição de orçamento, prazos e status
+### 4. Project Registration
+- Creation and management of projects
+- Definition of budget, deadlines, and status
 
-### 5. Envio de Nota Fiscal
-- Upload de notas fiscais relacionadas aos investimentos
-- Acompanhamento de gastos e comprovações
+### 5. Invoice Submission
+- Upload of invoices related to investments
+- Tracking of expenses and documentation
 
 ### 6. Dashboards
-- **Para Investidores:**
-  - Visualização de projetos apoiados
-  - Acompanhamento de investimentos realizados
-  - Métricas de notas fiscais
+- **For Investors:**
+  - View of supported projects
+  - Tracking of investments made
+  - Invoice metrics
 
-- **Para Instituições:**
-  - Visão geral dos projetos
-  - Total recebido em investimentos
-  - Estatísticas de atividades, pessoas e resultados
+- **For Institutions:**
+  - Overview of projects
+  - Total investments received
+  - Statistics on activities, people, and results
 
-### 7. Relatórios
-- Relatórios detalhados por investidor
-- Relatórios detalhados por instituição
-- Filtros por período
-- Exportação para impressão
+### 7. Reports
+- Detailed reports by investor
+- Detailed reports by institution
+- Filters by period
+- Export for printing
 
-## Tecnologias Utilizadas
+## Technologies Used
 
 ### Backend
 - Python 3.10+
 - FastAPI
 - SQLAlchemy
-- PostgreSQL (ou SQLite para desenvolvimento)
-- JWT para autenticação
-- Pydantic para validação
+- PostgreSQL (or SQLite for development)
+- JWT for authentication
+- Pydantic for validation
 
 ### Frontend
 - React 18
@@ -72,110 +72,105 @@ O projeto é dividido em duas partes principais:
 - Axios
 - date-fns
 
-## Instalação e Configuração
+## Installation and Setup
 
 ### Backend
 
-1. Entre no diretório da API:
+1. Enter the API directory:
 ```bash
 cd investment-managment-api
 ```
 
-2. Crie um ambiente virtual:
+2. Create a virtual environment:
 ```bash
 python -m venv venv
 source venv/bin/activate  # Linux/Mac
-# ou
+# or
 venv\Scripts\activate  # Windows
 ```
 
-3. Instale as dependências:
+3. Install the dependencies:
 ```bash
 pip install -r requirements.txt
 ```
 
-4. Configure as variáveis de ambiente:
+4. Configure the environment variables:
 ```bash
 cp .env.example .env
-# Edite o arquivo .env com suas configurações
+# Edit the .env file with your settings
 ```
 
-5. Inicie o servidor:
+5. Start the server:
 ```bash
 uvicorn app.main:app --reload
 ```
 
-A API estará disponível em `http://localhost:8000`
-Documentação: `http://localhost:8000/docs`
+The API will be available at `http://localhost:8000`
+Documentation: `http://localhost:8000/docs`
 
 ### Frontend
 
-1. Entre no diretório do frontend:
+1. Enter the frontend directory:
 ```bash
 cd investment-managment-front
 ```
 
-2. Instale as dependências:
+2. Install the dependencies:
 ```bash
 npm install
 ```
 
-3. Inicie o servidor de desenvolvimento:
+3. Start the development server:
 ```bash
 npm run dev
 ```
 
-A aplicação estará disponível em `http://localhost:3000`
+The application will be available at `http://localhost:3000`
 
-## Estrutura de Dados
+## Data Structure
 
-### Principais Entidades
+### Main Entities
 
-- **User**: Usuários do sistema (investidores, instituições, admin)
-- **Investor**: Perfil de investidor
-- **Institution**: Perfil de instituição
-- **Project**: Projetos que recebem investimentos
-- **Investment**: Investimentos realizados
-- **Invoice**: Notas fiscais dos investimentos
-- **ProjectActivity**: Atividades desenvolvidas no projeto
-- **ProjectPerson**: Pessoas envolvidas no projeto
-- **ProjectResult**: Resultados alcançados pelo projeto
+- **User**: System users (investors, institutions, admin)
+- **Investor**: Investor profile
+- **Institution**: Institution profile
+- **Project**: Projects that receive investments
+- **Investment**: Investments made
+- **Invoice**: Investment invoices
+- **ProjectActivity**: Activities carried out in the project
+- **ProjectPerson**: People involved in the project
+- **ProjectResult**: Results achieved by the project
 
-## Fluxo de Uso
+## Usage Flow
 
-1. **Cadastro**: Investidores e instituições se cadastram no sistema
-2. **Login**: Autenticação com email e senha
-3. **Criação de Projetos**: Instituições criam projetos que precisam de investimento
-4. **Investimento**: Investidores realizam investimentos em projetos
-5. **Acompanhamento**: 
-   - Instituições registram atividades, pessoas e resultados
-   - Instituições fazem upload de notas fiscais
-   - Investidores acompanham o progresso através de dashboards
-6. **Relatórios**: Geração de relatórios detalhados
+1. **Registration**: Investors and institutions sign up in the system
+2. **Login**: Authentication with email and password
+3. **Project Creation**: Institutions create projects that need investment
+4. **Investment**: Investors invest in projects
+5. **Tracking**:
+   - Institutions register activities, people, and results
+   - Institutions upload invoices
+   - Investors track progress through dashboards
+6. **Reports**: Generation of detailed reports
 
-## Próximos Passos
+## Next Steps
 
-- [ ] Implementar testes automatizados
-- [ ] Adicionar notificações por email
-- [ ] Implementar gráficos nos dashboards
-- [ ] Adicionar exportação de relatórios em PDF
-- [ ] Implementar sistema de aprovação de investimentos
-- [ ] Adicionar comentários e feedback nos projetos
-- [ ] Implementar busca e filtros avançados
+- [ ] Implement automated tests
+- [ ] Add email notifications
+- [ ] Implement charts in dashboards
+- [ ] Add PDF report export
+- [ ] Implement an investment approval system
+- [ ] Add comments and feedback on projects
+- [ ] Implement advanced search and filters
 
-## Contribuindo
+## Contributing
 
-1. Faça um fork do projeto
-2. Crie uma branch para sua feature (`git checkout -b feature/AmazingFeature`)
-3. Commit suas mudanças (`git commit -m 'Add some AmazingFeature'`)
-4. Push para a branch (`git push origin feature/AmazingFeature`)
-5. Abra um Pull Request
+1. Fork the project
+2. Create a branch for your feature (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
 
-## Licença
+## License
 
-Este projeto está sob a licença MIT.
-
-
-
-
-
+This project is licensed under the MIT License.
