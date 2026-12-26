@@ -39,3 +39,6 @@ uploads/
 .coverage
 htmlcov/
 .pytest_cache/
+
+# Chaves de assinatura (keystores)
+*.jks
